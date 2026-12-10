@@ -44,3 +44,27 @@ fn test_geojson_roundtrip() {
     assert_eq!(parsed.collection_type, "FeatureCollection");
     assert_eq!(parsed.features.len(), geojson.features.len());
 }
+
+#[test]
+fn test_geojson_coordinates_are_exact() {
+    // The data stores coordinates as integers scaled by 1e5, and that grid is what the finders
+    // test points against. Each exported value must be the f64 closest to one of those
+    // integers / 1e5: an f32 approximation moves a vertex by up to ~0.8 m.
+    let geojson = DefaultFinder::new().to_geojson();
+    for feature in &geojson.features {
+        for polygon in &feature.geometry.coordinates {
+            for ring in polygon {
+                for coord in ring {
+                    for &v in coord {
+                        assert_eq!(
+                            v,
+                            (v * 1e5).round() / 1e5,
+                            "{v} in {} is off the 1e-5 degree grid",
+                            feature.properties.tzid
+                        );
+                    }
+                }
+            }
+        }
+    }
+}

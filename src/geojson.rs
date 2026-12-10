@@ -1,8 +1,10 @@
 //! GeoJSON export types and conversions (feature `export-geojson`).
 //!
-//! Coordinates are converted from the 1e5-scaled int32 storage through `f32`,
-//! matching the precision of the v1 export path, so output stays comparable
-//! across releases.
+//! Coordinates are the 1e5-scaled int32 storage divided by 1e5 in `f64`: the
+//! closest `f64` to each stored value, so an exported border is the border the
+//! finders test points against. Earlier releases narrowed them through `f32`
+//! first, which moved vertices by up to ~0.8 m, enough to put a point that
+//! close to a border in a different zone than `get_tz_names` does.
 
 use crate::finder::Item;
 use crate::tzb::{ExpandedPolygon, TileId};
@@ -76,9 +78,7 @@ pub(crate) fn collection(features: Vec<FeatureItem>) -> BoundaryFile {
 }
 
 fn scaled_coord(v: i32) -> f64 {
-    #[allow(clippy::cast_possible_truncation)]
-    let narrowed = (f64::from(v) / 1e5) as f32;
-    f64::from(narrowed)
+    f64::from(v) / 1e5
 }
 
 fn ring_coords<'a>(points: impl Iterator<Item = &'a geometry_rs::Point<i32>>) -> Vec<[f64; 2]> {
