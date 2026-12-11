@@ -1,5 +1,16 @@
 # Changelog
 
+## v2.3.1 (unreleased)
+
+### GeoJSON export
+
+- Exported coordinates are now the stored 1e-5° grid values divided in `f64`,
+  instead of being narrowed through `f32` first. Almost every exported vertex
+  changes, by up to ~0.56 m on the bundled lite data, and exported borders now
+  match the ones `get_tz_names` tests against. Lookup results are unchanged.
+- The lite `DefaultFinder::to_geojson()` output shrinks from 44.2 MB to
+  23.0 MB. (#222, thanks @guslipkin)
+
 ## v2.3.0 (2026-11-02)
 
 ### New API
