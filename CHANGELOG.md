@@ -1,6 +1,27 @@
 # Changelog
 
-## v2.3.1 (unreleased)
+## v2.3.1 (2026-12-11)
+
+### Data
+
+Bumped tzf-dist to `0.0.2026-f-fix1`: the same upstream release
+([timezone-boundary-builder 2026f](https://github.com/evansiroky/timezone-boundary-builder/releases/tag/2026f))
+built with a corrected pipeline. `data_version()` still returns `"2026f"`.
+No API change.
+
+- `0.0.2026-f` left 63 regions in the lite data and 49 in the full data
+  inside no polygon (308,604 m² and 276,281 m² in total; the largest is
+  149,547 m² at 7.5°W 69.35°S). There `get_tz_name` returned `""` and
+  `get_tz_names` an empty list. The new build has no such region.
+- Borders that three or more polygons follow, such as the border of
+  `Asia/Urumqi`, are simplified and stored once. The lite data goes from
+  1,131,787 to 966,460 points and `lite.tzb` from 4,103,666 to 3,539,705
+  bytes; `full.tzb` goes from 15,409,489 to 14,174,065 bytes.
+- On 2,000,000 points drawn uniformly on the sphere, lookups return the
+  same zone with both builds, for the lite and the full data (measured with
+  the Go library on the same files).
+- The lite `DefaultFinder::to_geojson()` output is 19.7 MB with this data
+  (23.0 MB with `0.0.2026-f`).
 
 ### GeoJSON export
 

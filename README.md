@@ -126,7 +126,7 @@ tzf-rs = { git =  "https://github.com/ringsaturn/tzf-rs", rev = "v{X}.{Y}.{Z}", 
 tzf-rs = { version = "2", features = ["full"], default-features = false }
 
 [patch.crates-io]
-tzf-dist = { git = "https://github.com/ringsaturn/tzf-dist", tag = "v0.0.2026-c-tzb1" }
+tzf-dist = { git = "https://github.com/ringsaturn/tzf-dist", tag = "v0.0.2026-f-fix1" }
 ```
 
 Either way `default-features = false` is required: `full` and the default

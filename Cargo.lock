@@ -1137,14 +1137,14 @@ dependencies = [
 
 [[package]]
 name = "tzf-dist"
-version = "0.0.2026-f"
+version = "0.0.2026-f-fix1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3633c44cb5e44c1224f82d306c9eb179880996a070cdfe1ecb1b4db6f9fa39c2"
+checksum = "6b92f19933440988bf380b11c2bf097c11d26e8dd4ffc145a2f4b2600f193859"
 
 [[package]]
 name = "tzf-dist"
-version = "0.0.2026-f"
-source = "git+https://github.com/ringsaturn/tzf-dist?rev=v0.0.2026-f#eab6431f8a7c74e595a8ac7244b35d6e61eae0f5"
+version = "0.0.2026-f-fix1"
+source = "git+https://github.com/ringsaturn/tzf-dist?rev=v0.0.2026-f-fix1#df44b6e68e33be069f73fd1417b919273659afe7"
 
 [[package]]
 name = "tzf-rs"
@@ -1159,8 +1159,8 @@ dependencies = [
  "rustc-hash",
  "serde",
  "serde_json",
- "tzf-dist 0.0.2026-f (registry+https://github.com/rust-lang/crates.io-index)",
- "tzf-dist 0.0.2026-f (git+https://github.com/ringsaturn/tzf-dist?rev=v0.0.2026-f)",
+ "tzf-dist 0.0.2026-f-fix1 (registry+https://github.com/rust-lang/crates.io-index)",
+ "tzf-dist 0.0.2026-f-fix1 (git+https://github.com/ringsaturn/tzf-dist?rev=v0.0.2026-f-fix1)",
 ]
 
 [[package]]
